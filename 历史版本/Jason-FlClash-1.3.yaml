@@ -1,0 +1,449 @@
+# Jason-FlClash-1.3  ·  Android / FlClash
+# 历史模板。复现原有分流时请先在本地填写两个订阅地址。
+# 请勿将填入地址或节点后的工作副本提交到仓库。
+
+mode: rule
+log-level: warning
+ipv6: true
+allow-lan: false
+profile:
+  store-selected: true
+mixed-port: 7890
+unified-delay: true
+tcp-concurrent: true
+
+proxy-providers:
+  Airport-Source:
+    type: http
+    url: ''  # 仅在本机填写
+    path: ./providers/Airport-Source.yaml
+    interval: 86400
+    header:
+      User-Agent:
+        - clash.meta/1.19.33
+    proxy: DIRECT
+    health-check:
+      enable: true
+      url: 'https://www.gstatic.com/generate_204'
+      interval: 600
+      lazy: true
+      timeout: 6000
+  CF-Source:
+    type: http
+    url: ''  # 仅在本机填写
+    path: ./providers/CF-Source.yaml
+    interval: 86400
+    header:
+      User-Agent:
+        - clash.meta/1.19.33
+    proxy: DIRECT
+    health-check:
+      enable: true
+      url: 'https://www.gstatic.com/generate_204'
+      interval: 600
+      lazy: true
+      timeout: 9000
+
+proxy-groups:
+  - name: Global
+    type: select
+    proxies:
+      - Japan-Sub
+      - Auto
+      - HongKong-Sub
+      - Taiwan-Sub
+      - Singapore-Sub
+      - Korea-Sub
+      - US-Sub
+      - UK-Sub
+      - Germany-Sub
+      - CF-Sub
+    icon: 'https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Global.png'
+  - name: Mainland
+    type: select
+    proxies:
+      - DIRECT
+      - Global
+      - Japan-Sub
+      - HongKong-Sub
+      - Taiwan-Sub
+      - Singapore-Sub
+      - Korea-Sub
+      - US-Sub
+      - UK-Sub
+      - Germany-Sub
+    icon: 'https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/China_Map.png'
+  - name: Streaming
+    type: select
+    proxies:
+      - Global
+      - Auto
+      - Japan-Sub
+      - HongKong-Sub
+      - Taiwan-Sub
+      - Singapore-Sub
+      - Korea-Sub
+      - US-Sub
+      - UK-Sub
+      - Germany-Sub
+      - CF-Sub
+    icon: 'https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Streaming.png'
+  - name: X
+    type: select
+    proxies:
+      - Japan-Sub
+    icon: 'https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/X.png'
+  - name: Google AI
+    type: select
+    proxies:
+      - US-Sub
+    icon: 'https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Google.png'
+  - name: Spotify
+    type: select
+    proxies:
+      - HongKong-Sub
+    icon: 'https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Spotify.png'
+  - name: Trading
+    type: select
+    proxies:
+      - Japan-Sub
+      - Global
+      - HongKong-Sub
+      - Taiwan-Sub
+      - Singapore-Sub
+      - Korea-Sub
+      - US-Sub
+      - UK-Sub
+      - Germany-Sub
+    icon: 'https://cdn.jsdelivr.net/gh/HotKids/Rules@master/Quantumult/X/Images/Color/Finance.png'
+  - name: Speed Test
+    type: select
+    icon: 'https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Speedtest.png'
+    proxies:
+      - Global
+      - DIRECT
+    use:
+      - Airport-Source
+      - CF-Source
+    filter: "日本|东京|東京|\U0001F1EF\U0001F1F5|(^|[^a-zA-Z])[Jj][Pp]([^a-zA-Z]|$)|香港|\U0001F1ED\U0001F1F0|(^|[^a-zA-Z])[Hh][Kk]([^a-zA-Z]|$)|台湾|台灣|臺灣|\U0001F1F9\U0001F1FC|(^|[^a-zA-Z])[Tt][Ww]([^a-zA-Z]|$)|新加坡|狮城|獅城|\U0001F1F8\U0001F1EC|(^|[^a-zA-Z])[Ss][Gg]([^a-zA-Z]|$)|韩国|韓國|首尔|首爾|\U0001F1F0\U0001F1F7|(^|[^a-zA-Z])[Kk][Rr]([^a-zA-Z]|$)|美国|美國|\U0001F1FA\U0001F1F8|(^|[^a-zA-Z])[Uu][Ss]([^a-zA-Z]|$)|英国|英國|\U0001F1EC\U0001F1E7|(^|[^a-zA-Z])[Uu][Kk]([^a-zA-Z]|$)|德国|德國|\U0001F1E9\U0001F1EA|(^|[^a-zA-Z])[Dd][Ee]([^a-zA-Z]|$)|[\U0001F1E6-\U0001F1FF][\U0001F1E6-\U0001F1FF]|[Cc][Ff]|[Cc]loud[Ff]lare|优选|優選"
+    exclude-filter: 剩余|重置|到期|过期|流量用尽|套餐到期|订阅到期
+  - name: Auto
+    type: url-test
+    use:
+      - Airport-Source
+    filter: "日本|东京|東京|\U0001F1EF\U0001F1F5|(^|[^a-zA-Z])[Jj][Pp]([^a-zA-Z]|$)|香港|\U0001F1ED\U0001F1F0|(^|[^a-zA-Z])[Hh][Kk]([^a-zA-Z]|$)|台湾|台灣|臺灣|\U0001F1F9\U0001F1FC|(^|[^a-zA-Z])[Tt][Ww]([^a-zA-Z]|$)|新加坡|狮城|獅城|\U0001F1F8\U0001F1EC|(^|[^a-zA-Z])[Ss][Gg]([^a-zA-Z]|$)|韩国|韓國|首尔|首爾|\U0001F1F0\U0001F1F7|(^|[^a-zA-Z])[Kk][Rr]([^a-zA-Z]|$)|美国|美國|\U0001F1FA\U0001F1F8|(^|[^a-zA-Z])[Uu][Ss]([^a-zA-Z]|$)|英国|英國|\U0001F1EC\U0001F1E7|(^|[^a-zA-Z])[Uu][Kk]([^a-zA-Z]|$)|德国|德國|\U0001F1E9\U0001F1EA|(^|[^a-zA-Z])[Dd][Ee]([^a-zA-Z]|$)|[\U0001F1E6-\U0001F1FF][\U0001F1E6-\U0001F1FF]"
+    url: 'https://www.gstatic.com/generate_204'
+    interval: 600
+    tolerance: 80
+    lazy: true
+    empty-fallback: REJECT
+    icon: 'https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png'
+    exclude-filter: 剩余|重置|到期|过期|流量用尽|套餐到期|订阅到期
+  - name: Japan-Sub
+    type: fallback
+    use:
+      - Airport-Source
+    filter: "日本|东京|東京|\U0001F1EF\U0001F1F5|(^|[^a-zA-Z])[Jj][Pp]([^a-zA-Z]|$)"
+    url: 'https://www.gstatic.com/generate_204'
+    interval: 600
+    lazy: true
+    empty-fallback: REJECT
+    icon: 'https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Japan.png'
+    exclude-filter: 剩余|重置|到期|过期|流量用尽|套餐到期|订阅到期
+  - name: HongKong-Sub
+    type: fallback
+    use:
+      - Airport-Source
+    filter: "香港|\U0001F1ED\U0001F1F0|(^|[^a-zA-Z])[Hh][Kk]([^a-zA-Z]|$)"
+    url: 'https://www.gstatic.com/generate_204'
+    interval: 600
+    lazy: true
+    empty-fallback: REJECT
+    icon: 'https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Hong_Kong.png'
+    exclude-filter: 剩余|重置|到期|过期|流量用尽|套餐到期|订阅到期
+  - name: Taiwan-Sub
+    type: fallback
+    use:
+      - Airport-Source
+    filter: "台湾|台灣|臺灣|\U0001F1F9\U0001F1FC|(^|[^a-zA-Z])[Tt][Ww]([^a-zA-Z]|$)"
+    url: 'https://www.gstatic.com/generate_204'
+    interval: 600
+    lazy: true
+    empty-fallback: REJECT
+    icon: 'https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Taiwan.png'
+    exclude-filter: 剩余|重置|到期|过期|流量用尽|套餐到期|订阅到期
+  - name: Singapore-Sub
+    type: fallback
+    use:
+      - Airport-Source
+    filter: "新加坡|狮城|獅城|\U0001F1F8\U0001F1EC|(^|[^a-zA-Z])[Ss][Gg]([^a-zA-Z]|$)"
+    url: 'https://www.gstatic.com/generate_204'
+    interval: 600
+    lazy: true
+    empty-fallback: REJECT
+    icon: 'https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Singapore.png'
+    exclude-filter: 剩余|重置|到期|过期|流量用尽|套餐到期|订阅到期
+  - name: Korea-Sub
+    type: fallback
+    use:
+      - Airport-Source
+    filter: "韩国|韓國|首尔|首爾|\U0001F1F0\U0001F1F7|(^|[^a-zA-Z])[Kk][Rr]([^a-zA-Z]|$)"
+    url: 'https://www.gstatic.com/generate_204'
+    interval: 600
+    lazy: true
+    empty-fallback: REJECT
+    icon: 'https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Korea.png'
+    exclude-filter: 剩余|重置|到期|过期|流量用尽|套餐到期|订阅到期
+  - name: US-Sub
+    type: fallback
+    use:
+      - Airport-Source
+    filter: "美国|美國|\U0001F1FA\U0001F1F8|(^|[^a-zA-Z])[Uu][Ss]([^a-zA-Z]|$)"
+    url: 'https://www.gstatic.com/generate_204'
+    interval: 600
+    lazy: true
+    empty-fallback: REJECT
+    icon: 'https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/United_States.png'
+    exclude-filter: 剩余|重置|到期|过期|流量用尽|套餐到期|订阅到期
+  - name: UK-Sub
+    type: fallback
+    use:
+      - Airport-Source
+    filter: "英国|英國|\U0001F1EC\U0001F1E7|(^|[^a-zA-Z])[Uu][Kk]([^a-zA-Z]|$)"
+    url: 'https://www.gstatic.com/generate_204'
+    interval: 600
+    lazy: true
+    empty-fallback: REJECT
+    icon: 'https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/United_Kingdom.png'
+    exclude-filter: 剩余|重置|到期|过期|流量用尽|套餐到期|订阅到期
+  - name: Germany-Sub
+    type: fallback
+    use:
+      - Airport-Source
+    filter: "德国|德國|\U0001F1E9\U0001F1EA|(^|[^a-zA-Z])[Dd][Ee]([^a-zA-Z]|$)"
+    url: 'https://www.gstatic.com/generate_204'
+    interval: 600
+    lazy: true
+    empty-fallback: REJECT
+    icon: 'https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Germany.png'
+    exclude-filter: 剩余|重置|到期|过期|流量用尽|套餐到期|订阅到期
+  - name: CF-Sub
+    type: select
+    use:
+      - CF-Source
+    icon: 'https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Cloudflare.png'
+    empty-fallback: REJECT
+  - name: Update
+    type: fallback
+    hidden: true
+    use:
+      - Airport-Source
+      - CF-Source
+    filter: "日本|东京|東京|\U0001F1EF\U0001F1F5|(^|[^a-zA-Z])[Jj][Pp]([^a-zA-Z]|$)|[Cc][Ff]|[Cc]loud[Ff]lare|优选|優選"
+    exclude-filter: 剩余|重置|到期|过期|流量用尽|套餐到期|订阅到期
+    url: 'https://www.gstatic.com/generate_204'
+    interval: 600
+    lazy: true
+    empty-fallback: REJECT
+
+dns:
+  enable: true
+  ipv6: true
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  use-hosts: true
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  proxy-server-nameserver:
+    - 'https://dns.alidns.com/dns-query'
+    - 'https://doh.pub/dns-query'
+  nameserver:
+    - 'https://dns.alidns.com/dns-query'
+    - 'https://doh.pub/dns-query'
+
+rule-providers:
+  BM7-Spotify:
+    type: http
+    behavior: classical
+    url: 'https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Spotify/Spotify.yaml'
+    interval: 86400
+    path: ./rulesets/bm7-Spotify.yaml
+    proxy: Update
+  BM7-Twitter:
+    type: http
+    behavior: classical
+    url: 'https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Twitter/Twitter.yaml'
+    interval: 86400
+    path: ./rulesets/bm7-Twitter.yaml
+    proxy: Update
+  BM7-YouTube:
+    type: http
+    behavior: classical
+    url: 'https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/YouTube/YouTube.yaml'
+    interval: 86400
+    path: ./rulesets/bm7-YouTube.yaml
+    proxy: Update
+  BM7-Twitch:
+    type: http
+    behavior: classical
+    url: 'https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Twitch/Twitch.yaml'
+    interval: 86400
+    path: ./rulesets/bm7-Twitch.yaml
+    proxy: Update
+  BM7-Telegram:
+    type: http
+    behavior: classical
+    url: 'https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Telegram/Telegram.yaml'
+    interval: 86400
+    path: ./rulesets/bm7-Telegram.yaml
+    proxy: Update
+  ACL4SSR-国内:
+    type: http
+    behavior: classical
+    format: text
+    url: 'https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@master/Clash/ChinaDomain.list'
+    interval: 86400
+    path: ./rulesets/acl-cn.list
+    proxy: Update
+
+rules:
+  - 'IP-CIDR,127.0.0.0/8,DIRECT,no-resolve'
+  - 'IP-CIDR,10.0.0.0/8,DIRECT,no-resolve'
+  - 'IP-CIDR,172.16.0.0/12,DIRECT,no-resolve'
+  - 'IP-CIDR,192.168.0.0/16,DIRECT,no-resolve'
+  - 'IP-CIDR,169.254.0.0/16,DIRECT,no-resolve'
+  - 'IP-CIDR,100.64.0.0/10,DIRECT,no-resolve'
+  - 'IP-CIDR6,::1/128,DIRECT,no-resolve'
+  - 'IP-CIDR6,fc00::/7,DIRECT,no-resolve'
+  - 'IP-CIDR6,fe80::/10,DIRECT,no-resolve'
+  - 'DOMAIN-SUFFIX,local,DIRECT'
+  - 'DOMAIN-SUFFIX,lan,DIRECT'
+  - 'DOMAIN-SUFFIX,localhost,DIRECT'
+  - 'DOMAIN-SUFFIX,home.arpa,DIRECT'
+  - 'DOMAIN-SUFFIX,speed.cloudflare.com,Speed Test'
+  - 'DOMAIN-SUFFIX,speedtest.net,Speed Test'
+  - 'DOMAIN-SUFFIX,ooklaserver.net,Speed Test'
+  - 'DOMAIN-SUFFIX,services.googleapis.cn,Global'
+  - 'DOMAIN-SUFFIX,xn--ngstr-lra8j.com,Global'
+  - 'DOMAIN-SUFFIX,fast.com,Speed Test'
+  - 'DOMAIN-SUFFIX,gemini.google.com,Google AI'
+  - 'DOMAIN,geminiweb-pa.clients.google.com,Google AI'
+  - 'DOMAIN,geminiweb-pa.clients6.google.com,Google AI'
+  - 'DOMAIN,generativelanguage.googleapis.com,Google AI'
+  - 'DOMAIN-SUFFIX,flow.google.com,Google AI'
+  - 'DOMAIN-SUFFIX,flow.google,Google AI'
+  - 'DOMAIN,aisandbox-pa.googleapis.com,Google AI'
+  - 'DOMAIN-SUFFIX,one.google.com,Google AI'
+  - 'DOMAIN,subscriptionsmanagement-pa.googleapis.com,Google AI'
+  - 'DOMAIN,www.google.com,Global'
+  - 'DOMAIN,google.com,Global'
+  - 'DOMAIN,www.google.com.hk,Global'
+  - 'DOMAIN,google.com.hk,Global'
+  - 'DOMAIN,www.google.co.jp,Global'
+  - 'DOMAIN,google.co.jp,Global'
+  - 'DOMAIN,www.google.cn,Global'
+  - 'DOMAIN,google.cn,Global'
+  - 'DOMAIN-SUFFIX,mail.google.com,Global'
+  - 'DOMAIN-SUFFIX,gmail.com,Global'
+  - 'DOMAIN-SUFFIX,googlemail.com,Global'
+  - 'DOMAIN,gmail.googleapis.com,Global'
+  - 'DOMAIN,gmail-pa.googleapis.com,Global'
+  - 'DOMAIN,imap.gmail.com,Global'
+  - 'DOMAIN,smtp.gmail.com,Global'
+  - 'DOMAIN-SUFFIX,cornix.io,Trading'
+  - 'DOMAIN-SUFFIX,tradingview.com,Trading'
+  - 'DOMAIN-SUFFIX,tradingview-widget.com,Trading'
+  - 'DOMAIN-SUFFIX,facebook.com,Global'
+  - 'DOMAIN-SUFFIX,facebook.net,Global'
+  - 'DOMAIN-SUFFIX,fbcdn.net,Global'
+  - 'DOMAIN-SUFFIX,fb.com,Global'
+  - 'DOMAIN-SUFFIX,fb.me,Global'
+  - 'DOMAIN-SUFFIX,fbsbx.com,Global'
+  - 'DOMAIN-SUFFIX,messenger.com,Global'
+  - 'DOMAIN-SUFFIX,m.me,Global'
+  - 'DOMAIN-SUFFIX,x.com,X'
+  - 'DOMAIN-SUFFIX,twitter.com,X'
+  - 'DOMAIN-SUFFIX,twimg.com,X'
+  - 'DOMAIN-SUFFIX,t.co,X'
+  - 'DOMAIN-SUFFIX,chatgpt.com,Global'
+  - 'DOMAIN-SUFFIX,openai.com,Global'
+  - 'DOMAIN-SUFFIX,oaistatic.com,Global'
+  - 'DOMAIN-SUFFIX,oaiusercontent.com,Global'
+  - 'DOMAIN-SUFFIX,claude.ai,Global'
+  - 'DOMAIN-SUFFIX,claude.com,Global'
+  - 'DOMAIN-SUFFIX,anthropic.com,Global'
+  - 'DOMAIN-SUFFIX,perplexity.ai,Global'
+  - 'DOMAIN-SUFFIX,spotify.com,Spotify'
+  - 'DOMAIN-SUFFIX,scdn.co,Spotify'
+  - 'DOMAIN-SUFFIX,spotifycdn.com,Spotify'
+  - 'DOMAIN-SUFFIX,spotifycdn.net,Spotify'
+  - 'DOMAIN-SUFFIX,spotify.link,Spotify'
+  - 'DOMAIN-SUFFIX,spoti.fi,Spotify'
+  - 'DOMAIN-SUFFIX,pscdn.co,Spotify'
+  - 'DOMAIN-SUFFIX,youtube.com,Streaming'
+  - 'DOMAIN-SUFFIX,youtu.be,Streaming'
+  - 'DOMAIN-SUFFIX,youtube-nocookie.com,Streaming'
+  - 'DOMAIN-SUFFIX,googlevideo.com,Streaming'
+  - 'DOMAIN-SUFFIX,ytimg.com,Streaming'
+  - 'DOMAIN-SUFFIX,youtubei.googleapis.com,Streaming'
+  - 'DOMAIN-SUFFIX,youtube.googleapis.com,Streaming'
+  - 'DOMAIN-SUFFIX,twitch.tv,Streaming'
+  - 'DOMAIN-SUFFIX,ttvnw.net,Streaming'
+  - 'DOMAIN-SUFFIX,jtvnw.net,Streaming'
+  - 'DOMAIN-SUFFIX,twitchcdn.net,Streaming'
+  - 'DOMAIN-SUFFIX,twitchsvc.net,Streaming'
+  - 'DOMAIN-SUFFIX,t.me,Global'
+  - 'DOMAIN-SUFFIX,telegram.org,Global'
+  - 'DOMAIN-SUFFIX,telegram.me,Global'
+  - 'DOMAIN-SUFFIX,telegram-cdn.org,Global'
+  - 'RULE-SET,BM7-Spotify,Spotify'
+  - 'RULE-SET,BM7-Telegram,Global'
+  - 'RULE-SET,BM7-Twitter,X'
+  - 'RULE-SET,BM7-YouTube,Streaming'
+  - 'RULE-SET,BM7-Twitch,Streaming'
+  - 'DOMAIN-KEYWORD,admarvel,REJECT'
+  - 'DOMAIN-KEYWORD,admaster,REJECT'
+  - 'DOMAIN-KEYWORD,adsage,REJECT'
+  - 'DOMAIN-KEYWORD,adsmogo,REJECT'
+  - 'DOMAIN-KEYWORD,adsrvmedia,REJECT'
+  - 'DOMAIN-KEYWORD,adwords,REJECT'
+  - 'DOMAIN-KEYWORD,adservice,REJECT'
+  - 'DOMAIN-SUFFIX,appsflyer.com,REJECT'
+  - 'DOMAIN-KEYWORD,domob,REJECT'
+  - 'DOMAIN-SUFFIX,doubleclick.net,REJECT'
+  - 'DOMAIN-KEYWORD,duomeng,REJECT'
+  - 'DOMAIN-KEYWORD,dwtrack,REJECT'
+  - 'DOMAIN-KEYWORD,guanggao,REJECT'
+  - 'DOMAIN-KEYWORD,lianmeng,REJECT'
+  - 'DOMAIN-SUFFIX,mmstat.com,REJECT'
+  - 'DOMAIN-KEYWORD,mopub,REJECT'
+  - 'DOMAIN-KEYWORD,omgmta,REJECT'
+  - 'DOMAIN-KEYWORD,openx,REJECT'
+  - 'DOMAIN-KEYWORD,partnerad,REJECT'
+  - 'DOMAIN-KEYWORD,pingfore,REJECT'
+  - 'DOMAIN-KEYWORD,supersonicads,REJECT'
+  - 'DOMAIN-KEYWORD,uedas,REJECT'
+  - 'DOMAIN-KEYWORD,umeng,REJECT'
+  - 'DOMAIN-KEYWORD,usage,REJECT'
+  - 'DOMAIN-SUFFIX,vungle.com,REJECT'
+  - 'DOMAIN-KEYWORD,wlmonitor,REJECT'
+  - 'DOMAIN-KEYWORD,zjtoolbar,REJECT'
+  - 'DOMAIN-SUFFIX,cn,Mainland'
+  - 'DOMAIN-SUFFIX,qq.com,Mainland'
+  - 'DOMAIN-SUFFIX,weixin.com,Mainland'
+  - 'DOMAIN-SUFFIX,wechat.com,Mainland'
+  - 'DOMAIN-SUFFIX,amap.com,Mainland'
+  - 'DOMAIN-SUFFIX,autonavi.com,Mainland'
+  - 'DOMAIN-SUFFIX,baidu.com,Mainland'
+  - 'DOMAIN-SUFFIX,bdstatic.com,Mainland'
+  - 'DOMAIN-SUFFIX,bilibili.com,Mainland'
+  - 'DOMAIN-SUFFIX,hdslb.com,Mainland'
+  - 'DOMAIN-SUFFIX,taobao.com,Mainland'
+  - 'DOMAIN-SUFFIX,alipay.com,Mainland'
+  - 'DOMAIN-SUFFIX,jd.com,Mainland'
+  - 'DOMAIN-SUFFIX,163.com,Mainland'
+  - 'DOMAIN-SUFFIX,douyin.com,Mainland'
+  - 'RULE-SET,ACL4SSR-国内,Mainland'
+  - 'GEOIP,CN,Mainland'
+  - 'MATCH,Global'
